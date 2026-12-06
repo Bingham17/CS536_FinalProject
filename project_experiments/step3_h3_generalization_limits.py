@@ -85,12 +85,12 @@ def build_continual_model(name: str, device: torch.device):
     raise ValueError(f"Unknown continual learning model spec: {name}")
 
 
-def eval_2d_exp_sin(x: torch.Tensor) -> torch.Tensor:
+def eval_2d_exp_sin(x: torch.Tensor):
     """Compute the 2D target exp(sin(pi*x_0) + x_1^2) for OOD extrapolation tests."""
     return torch.exp(torch.sin(torch.pi * x[:, [0]]) + x[:, [1]] ** 2)
 
 
-def run_2d_continual_learning(device: torch.device) -> list[dict]:
+def run_2d_continual_learning(device: torch.device):
     """Experiment 3A: 5 sequential 2D Gaussian peaks in [-1, 1]^2."""
     print("\n=== Step 3 - H3A: 2D Sequential Gaussian Peaks (Continual Learning) ===")
     # Five 2D peak centers arranged on corners and origin (intentionally sharing x/y coordinates)
@@ -98,7 +98,7 @@ def run_2d_continual_learning(device: torch.device) -> list[dict]:
     # Number of sequential training phases
     n_peaks = len(centers_2d)
 
-    def f_2d_peaks(pts: torch.Tensor) -> torch.Tensor:
+    def f_2d_peaks(pts: torch.Tensor):
         """Evaluate the sum of the 5 narrow 2D Gaussian peaks at points `pts`."""
         # Accumulator tensor for peak outputs
         out = torch.zeros((pts.shape[0], 1), device=pts.device, dtype=pts.dtype)
@@ -184,7 +184,7 @@ def run_2d_continual_learning(device: torch.device) -> list[dict]:
     return rows
 
 
-def sample_annulus(n: int, r_inner: float, r_outer: float, seed: int, device: torch.device) -> torch.Tensor:
+def sample_annulus(n: int, r_inner: float, r_outer: float, seed: int, device: torch.device):
     """Sample 2D points uniformly in [-r_outer, r_outer]^2 \\ [-r_inner, r_inner]^2."""
     # Dedicated NumPy RNG for reproducible OOD sampling
     rng = np.random.default_rng(seed)
@@ -205,7 +205,7 @@ def sample_annulus(n: int, r_inner: float, r_outer: float, seed: int, device: to
     return torch.tensor(arr, dtype=torch.get_default_dtype(), device=device)
 
 
-def run_ood_extrapolation(device: torch.device) -> list[dict]:
+def run_ood_extrapolation(device: torch.device):
     """Experiment 3B: Train on [-1,1]^2 and test In-Dist vs Near-OOD vs Far-OOD."""
     print("\n=== Step 3 - H3B: Out-of-Distribution (OOD) Extrapolation ===")
     # In-distribution training and test splits on [-1, 1]^2
@@ -280,7 +280,7 @@ def run_ood_extrapolation(device: torch.device) -> list[dict]:
     return rows
 
 
-def main() -> None:
+def main():
     """Execute H3A (2D continual learning) and H3B (OOD extrapolation) and plot H3 figure."""
     ensure_output_dirs()
     # Active PyTorch compute device
@@ -353,6 +353,7 @@ def main() -> None:
     save_csv(ood_rows, RESULTS_DIR / "step3_h3b_ood_extrapolation.csv")
     save_json({"continual_2d": cl_rows, "ood_extrapolation": ood_rows}, RESULTS_DIR / "step3_h3_generalization_limits.json")
     print("\nSaved H3 generalization results and figure.")
+    return None
 
 
 if __name__ == "__main__":

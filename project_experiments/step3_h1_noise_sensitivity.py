@@ -39,12 +39,12 @@ from project_experiments.utils import (
 )
 
 
-def eval_target_2d(x: torch.Tensor) -> torch.Tensor:
+def eval_target_2d(x: torch.Tensor):
     """Compute the noise-free ground truth f(x, y) = exp(sin(pi*x) + y^2)."""
     return torch.exp(torch.sin(torch.pi * x[:, [0]]) + x[:, [1]] ** 2)
 
 
-def aggregate_seed_metrics(sub_rows: list[dict], model_name: str, sigma: float, grid: int) -> dict:
+def aggregate_seed_metrics(sub_rows: list[dict], model_name: str, sigma: float, grid: int):
     """Compute mean and standard deviation across seeds for one (model, sigma, grid) group."""
     # Per-seed metric lists collected via explicit iteration
     clean_rmses: list[float] = []
@@ -66,7 +66,7 @@ def aggregate_seed_metrics(sub_rows: list[dict], model_name: str, sigma: float, 
     }
 
 
-def filter_raw_rows(raw_rows: list[dict], sigma: float, model_name: str, grid: int | None = None) -> list[dict]:
+def filter_raw_rows(raw_rows: list[dict], sigma: float, model_name: str, grid: int | None = None):
     """Filter per-seed raw rows by noise level, model label, and optional grid size."""
     # Matching records for the requested configuration
     matched: list[dict] = []
@@ -79,7 +79,7 @@ def filter_raw_rows(raw_rows: list[dict], sigma: float, model_name: str, grid: i
     return matched
 
 
-def main() -> None:
+def main():
     """Evaluate KAN grid overfitting vs iso-parameter MLPs across noise levels."""
     ensure_output_dirs()
     # Active PyTorch compute device
@@ -277,6 +277,7 @@ def main() -> None:
     save_csv(summary_rows, RESULTS_DIR / "step3_h1_summary.csv")
     save_json({"optimal_grid_summary": opt_grid_by_sigma, "summary": summary_rows}, RESULTS_DIR / "step3_h1_noise_sensitivity.json")
     print("\nSaved H1 noise sensitivity results and figure.")
+    return None
 
 
 if __name__ == "__main__":

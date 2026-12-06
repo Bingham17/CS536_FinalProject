@@ -20,20 +20,22 @@ RESULTS_DIR = PROJECT_DIR / "results"
 FIGURES_DIR = PROJECT_DIR / "figures"
 
 
-def ensure_output_dirs() -> None:
+def ensure_output_dirs():
     """Create results and figures directories if they do not exist."""
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    return None
 
 
-def set_seed(seed: int) -> None:
+def set_seed(seed: int):
     """Set deterministic seeds across Python, NumPy, and PyTorch."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
+    return None
 
 
-def configure_torch() -> torch.device:
+def configure_torch():
     """Configure float64 precision (as recommended in pykan tutorials) and return device."""
     torch.set_default_dtype(torch.float64)
     # Use GPU if available, otherwise fall back to CPU
@@ -41,7 +43,7 @@ def configure_torch() -> torch.device:
     return torch.device(device_name)
 
 
-def count_kan_params(model) -> dict[str, int]:
+def count_kan_params(model):
     """Count active KAN parameters excluding masked-out edges and unused symbolic affines.
 
     Returns a dict with:
@@ -89,7 +91,7 @@ def count_kan_params(model) -> dict[str, int]:
     }
 
 
-def count_mlp_params(model) -> int:
+def count_mlp_params(model):
     """Count trainable parameters of a pykan MLP."""
     # Sum element counts across all parameters that require gradients
     total_params = 0
@@ -100,7 +102,7 @@ def count_mlp_params(model) -> int:
 
 
 @torch.no_grad()
-def eval_rmse(model, x: torch.Tensor, y: torch.Tensor) -> float:
+def eval_rmse(model, x: torch.Tensor, y: torch.Tensor):
     """Evaluate Root Mean Squared Error (RMSE) without gradient tracking."""
     # Model forward predictions on evaluation inputs
     pred = model(x)
@@ -110,7 +112,7 @@ def eval_rmse(model, x: torch.Tensor, y: torch.Tensor) -> float:
 
 
 @torch.no_grad()
-def eval_median_rmse(model, x: torch.Tensor, y: torch.Tensor) -> float:
+def eval_median_rmse(model, x: torch.Tensor, y: torch.Tensor):
     """Evaluate sqrt(median of squared errors), as reported in paper Fig. 2.3."""
     # Model forward predictions on evaluation inputs
     pred = model(x)
@@ -126,19 +128,20 @@ def safe_refine(model, new_grid: int, x_sample: torch.Tensor):
     return model.refine(new_grid)
 
 
-def save_json(data: Any, path: Path) -> None:
+def save_json(data: Any, path: Path):
     """Save JSON with clean indentation."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
+    return None
 
 
-def save_csv(rows: Iterable[dict[str, Any]], path: Path) -> None:
+def save_csv(rows: Iterable[dict[str, Any]], path: Path):
     """Save list of dictionaries to CSV using the union of keys across all rows."""
     # Materialize iterable once so we can inspect headers and write rows
     row_list = list(rows)
     if not row_list:
-        return
+        return None
     path.parent.mkdir(parents=True, exist_ok=True)
     # Ordered list of unique column names across all rows
     fieldnames: list[str] = []
@@ -154,3 +157,4 @@ def save_csv(rows: Iterable[dict[str, Any]], path: Path) -> None:
         writer = csv.DictWriter(f, fieldnames=fieldnames, restval="")
         writer.writeheader()
         writer.writerows(row_list)
+    return None

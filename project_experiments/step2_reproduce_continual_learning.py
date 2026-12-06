@@ -36,7 +36,7 @@ from project_experiments.utils import (
 )
 
 
-def main() -> None:
+def main():
     """Run the 5-phase 1D continual learning benchmark and plot Fig. 3.4."""
     ensure_output_dirs()
     # Active PyTorch compute device
@@ -64,7 +64,7 @@ def main() -> None:
     # Concatenated 1D training coordinates in phase order
     x_sample = torch.stack(peak_segments).reshape(-1)
 
-    def target_fn(x: torch.Tensor) -> torch.Tensor:
+    def target_fn(x: torch.Tensor):
         """Evaluate the sum of the 5 narrow 1D Gaussian peaks."""
         # Accumulator tensor for peak sum
         y_val = torch.zeros_like(x)
@@ -194,6 +194,7 @@ def main() -> None:
     save_json({"phases": metric_rows}, RESULTS_DIR / "step2_fig3_4_continual_learning.json")
     save_csv(metric_rows, RESULTS_DIR / "step2_fig3_4_continual_learning.csv")
     print("Saved Fig. 3.4 continual learning results and figure.")
+    return None
 
 
 if __name__ == "__main__":

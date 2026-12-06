@@ -41,22 +41,22 @@ from project_experiments.utils import (
 )
 
 
-def eval_bessel_1d(x: torch.Tensor) -> torch.Tensor:
+def eval_bessel_1d(x: torch.Tensor):
     """Compute the 1D Bessel target J_0(20*x)."""
     return torch.special.bessel_j0(20.0 * x[:, [0]])
 
 
-def eval_exp_sin_2d(x: torch.Tensor) -> torch.Tensor:
+def eval_exp_sin_2d(x: torch.Tensor):
     """Compute the 2D target exp(sin(pi*x_0) + x_1^2)."""
     return torch.exp(torch.sin(torch.pi * x[:, [0]]) + x[:, [1]] ** 2)
 
 
-def eval_mul_2d(x: torch.Tensor) -> torch.Tensor:
+def eval_mul_2d(x: torch.Tensor):
     """Compute the 2D multiplicative target x_0 * x_1."""
     return x[:, [0]] * x[:, [1]]
 
 
-def eval_comp_4d(x: torch.Tensor) -> torch.Tensor:
+def eval_comp_4d(x: torch.Tensor):
     """Compute the 4D compositional target exp(0.5 * (sin(pi*(x0^2+x1^2)) + sin(pi*(x2^2+x3^2))))."""
     # First radial quadratic pair in R^2
     inner_left = torch.sin(torch.pi * (x[:, [0]] ** 2 + x[:, [1]] ** 2))
@@ -65,7 +65,7 @@ def eval_comp_4d(x: torch.Tensor) -> torch.Tensor:
     return torch.exp(0.5 * (inner_left + inner_right))
 
 
-def extract_float_array(rows: list[dict], key: str) -> np.ndarray:
+def extract_float_array(rows: list[dict], key: str):
     """Extract a numeric column from a list of stage dictionaries as a NumPy float array."""
     # Collected values preserving stage order
     values: list[float] = []
@@ -74,7 +74,7 @@ def extract_float_array(rows: list[dict], key: str) -> np.ndarray:
     return np.array(values, dtype=float)
 
 
-def run_grid_extension_fig2_3(device: torch.device) -> dict:
+def run_grid_extension_fig2_3(device: torch.device):
     """Reproduce Fig. 2.3 on f(x, y) = exp(sin(pi*x) + y^2)."""
     print("\n=== Reproducing Fig. 2.3: Grid Extension & Staircase Loss Curves ===")
     # 2D train and test splits matching paper Fig. 2.3
@@ -217,7 +217,7 @@ def train_mlp_sweep(
     widths: list[int],
     steps: int,
     device: torch.device,
-) -> list[dict]:
+):
     """Train baseline MLPs across depths and widths using LBFGS."""
     # Result rows for every depth/width combination
     rows: list[dict] = []
@@ -251,7 +251,7 @@ def train_mlp_sweep(
     return rows
 
 
-def run_scaling_laws_fig3_1(device: torch.device) -> list[dict]:
+def run_scaling_laws_fig3_1(device: torch.device):
     """Reproduce Fig. 3.1 across 4 Section 3.1 toy functions."""
     print("\n=== Reproducing Fig. 3.1: KAN vs MLP Scaling Laws ===")
     # Benchmark configurations for the four Paper Fig. 3.1 scaling tasks
@@ -427,7 +427,7 @@ def run_scaling_laws_fig3_1(device: torch.device) -> list[dict]:
     return all_rows
 
 
-def main() -> None:
+def main():
     """Run Fig. 2.3 and Fig. 3.1 baseline reproductions and save outputs."""
     ensure_output_dirs()
     # Active PyTorch compute device
@@ -441,6 +441,7 @@ def main() -> None:
     fig3_1_rows = run_scaling_laws_fig3_1(device)
     save_csv(fig3_1_rows, RESULTS_DIR / "step2_fig3_1_scaling_laws.csv")
     print("\nSaved Fig. 2.3 and Fig. 3.1 reproduction results and plots.")
+    return None
 
 
 if __name__ == "__main__":

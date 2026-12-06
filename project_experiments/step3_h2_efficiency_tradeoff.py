@@ -40,12 +40,12 @@ from project_experiments.utils import (
 )
 
 
-def eval_2d_exp_sin(x: torch.Tensor) -> torch.Tensor:
+def eval_2d_exp_sin(x: torch.Tensor):
     """Compute the 2D target exp(sin(pi*x_0) + x_1^2)."""
     return torch.exp(torch.sin(torch.pi * x[:, [0]]) + x[:, [1]] ** 2)
 
 
-def eval_4d_comp(x: torch.Tensor) -> torch.Tensor:
+def eval_4d_comp(x: torch.Tensor):
     """Compute the 4D compositional target exp(0.5 * (sin(pi*(x0^2+x1^2)) + sin(pi*(x2^2+x3^2))))."""
     # First 2D radial sinusoidal term
     left_term = torch.sin(torch.pi * (x[:, [0]] ** 2 + x[:, [1]] ** 2))
@@ -54,7 +54,7 @@ def eval_4d_comp(x: torch.Tensor) -> torch.Tensor:
     return torch.exp(0.5 * (left_term + right_term))
 
 
-def unpack_trace(trace: list[tuple[float, float]]) -> tuple[list[float], list[float]]:
+def unpack_trace(trace: list[tuple[float, float]]):
     """Split a list of (elapsed_seconds, rmse) points into two parallel lists."""
     # Wall-clock timestamps in seconds
     times: list[float] = []
@@ -66,7 +66,7 @@ def unpack_trace(trace: list[tuple[float, float]]) -> tuple[list[float], list[fl
     return times, rmses
 
 
-def best_within(trace: list[tuple[float, float]], budget_sec: float) -> float:
+def best_within(trace: list[tuple[float, float]], budget_sec: float):
     """Return the lowest RMSE observed at or before `budget_sec` seconds."""
     # Running minimum RMSE observed within the budget
     best_rmse = float("inf")
@@ -82,7 +82,7 @@ def best_within(trace: list[tuple[float, float]], budget_sec: float) -> float:
     return float(best_rmse)
 
 
-def benchmark_speedup_and_step_cost(device: torch.device) -> list[dict]:
+def benchmark_speedup_and_step_cost(device: torch.device):
     """Compare per-step runtime across Default KAN, KAN.speed(), MLP(LBFGS), MLP(Adam)."""
     print("\n=== Benchmark 2A: Default KAN vs KAN.speed() vs Iso-Parameter MLPs ===")
     # Shared 2D dataset across all timing runs
@@ -186,7 +186,7 @@ def run_time_budget_trajectory(
     time_budgets: list[float],
     task_name: str,
     device: torch.device,
-) -> tuple[list[dict], dict[str, list[tuple[float, float]]]]:
+):
     """Track test RMSE as a function of cumulative wall-clock time across optimizers."""
     print(f"\n=== Benchmark 2B: Equal Wall-Clock Budget ({task_name}) ===")
     # Stop each optimizer once wall-clock time reaches max_budget
@@ -280,7 +280,7 @@ def run_time_budget_trajectory(
     return results, traces_by_label
 
 
-def main() -> None:
+def main():
     """Execute per-step overhead and equal time-budget benchmarks and plot H2 figure."""
     ensure_output_dirs()
     # Active PyTorch compute device
@@ -360,6 +360,7 @@ def main() -> None:
     save_csv(res2d + res4d, RESULTS_DIR / "step3_h2_time_budget.csv")
     save_json({"step_benchmark": bench_rows, "time_budget": res2d + res4d}, RESULTS_DIR / "step3_h2_efficiency_tradeoff.json")
     print("\nSaved H2 efficiency results and figure.")
+    return None
 
 
 if __name__ == "__main__":

@@ -43,17 +43,17 @@ from project_experiments.utils import (
 )
 
 
-def eval_toy_target(x: torch.Tensor) -> torch.Tensor:
+def eval_toy_target(x: torch.Tensor):
     """Compute the 2D paper toy function exp(sin(pi*x_0) + x_1^2)."""
     return torch.exp(torch.sin(torch.pi * x[:, [0]]) + x[:, [1]] ** 2)
 
 
-def eval_bessel_target(x: torch.Tensor) -> torch.Tensor:
+def eval_bessel_target(x: torch.Tensor):
     """Compute the 1D high-frequency Bessel target J_0(20*x)."""
     return torch.special.bessel_j0(20.0 * x[:, [0]])
 
 
-def eval_scipy_jv_target(x: torch.Tensor) -> torch.Tensor:
+def eval_scipy_jv_target(x: torch.Tensor):
     """Evaluate Bessel function J_nu(x) via SciPy and return a column tensor."""
     # Order parameter nu along input column 0
     nu_vals = x[:, 0].cpu().numpy()
@@ -64,7 +64,7 @@ def eval_scipy_jv_target(x: torch.Tensor) -> torch.Tensor:
     return torch.from_numpy(jv_col)
 
 
-def main() -> None:
+def main():
     """Run environment checks, dataset smoke checks, and 10-step baseline fits."""
     ensure_output_dirs()
     # Active PyTorch compute device (CPU or CUDA)
@@ -201,6 +201,7 @@ def main() -> None:
     print(f"  KAN [2,5,1] G=3: {kan_params} | 10-step RMSE={kan_rmse:.4e} | {kan_time:.2f}s")
     print(f"  MLP [2,10,10,1]: params={mlp_params} | 10-step RMSE={mlp_rmse:.4e} | {mlp_time:.2f}s")
     print(f"Saved report -> {RESULTS_DIR / 'step1_env_report.json'}")
+    return None
 
 
 if __name__ == "__main__":

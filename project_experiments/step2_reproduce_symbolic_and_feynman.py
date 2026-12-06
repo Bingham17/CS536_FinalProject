@@ -41,17 +41,17 @@ from project_experiments.utils import (
 )
 
 
-def eval_fig2_4_target(x: torch.Tensor) -> torch.Tensor:
+def eval_fig2_4_target(x: torch.Tensor):
     """Compute f(x, y) = exp(sin(pi*x) + y^2) for Fig. 2.4 symbolic discovery."""
     return torch.exp(torch.sin(torch.pi * x[:, [0]]) + x[:, [1]] ** 2)
 
 
-def eval_eq3_1_target(x: torch.Tensor) -> torch.Tensor:
+def eval_eq3_1_target(x: torch.Tensor):
     """Compute dimensionless relativistic velocity addition (u + v) / (1 + u*v)."""
     return (x[:, [0]] + x[:, [1]]) / (1.0 + x[:, [0]] * x[:, [1]])
 
 
-def reproduce_fig2_4_symbolic(device: torch.device) -> dict:
+def reproduce_fig2_4_symbolic(device: torch.device):
     """Reproduce Fig. 2.4 symbolic regression workflow on exp(sin(pi*x) + y^2)."""
     print("\n=== Reproducing Fig. 2.4: Sparsification, Pruning & Symbolic Regression ===")
     # 2D training and evaluation splits on [-1, 1]^2
@@ -107,7 +107,7 @@ def reproduce_fig2_4_symbolic(device: torch.device) -> dict:
     }
 
 
-def reproduce_feynman_table2(device: torch.device) -> list[dict]:
+def reproduce_feynman_table2(device: torch.device):
     """Reproduce a 6-equation subset of Table 2 (Feynman dataset)."""
     print("\n=== Reproducing Table 2 Subset: Feynman Physics Equations ===")
     # Benchmark specifications for 5 Feynman equations plus dimensionless Eq. (3.1)
@@ -285,7 +285,7 @@ def reproduce_feynman_table2(device: torch.device) -> list[dict]:
     return rows
 
 
-def main() -> None:
+def main():
     """Run Fig. 2.4 symbolic discovery and Table 2 Feynman reproductions."""
     ensure_output_dirs()
     # Active PyTorch compute device
@@ -298,6 +298,7 @@ def main() -> None:
     save_json({"fig2_4": fig2_4, "feynman_table2": feynman_rows}, RESULTS_DIR / "step2_symbolic_and_feynman.json")
     save_csv(feynman_rows, RESULTS_DIR / "step2_feynman_table2.csv")
     print("\nSaved Fig. 2.4 and Table 2 Feynman reproduction results.")
+    return None
 
 
 if __name__ == "__main__":

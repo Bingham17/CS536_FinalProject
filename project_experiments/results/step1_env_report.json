@@ -117,12 +117,12 @@
       "grid": 3,
       "k": 3,
       "test_rmse_10_steps": 0.013374,
-      "elapsed_sec": 2.752
+      "elapsed_sec": 2.33
     },
     "mlp_2_10_10_1": {
       "trainable_params": 151,
       "test_rmse_10_steps": 0.054879,
-      "elapsed_sec": 0.232
+      "elapsed_sec": 0.205
     }
   }
 }

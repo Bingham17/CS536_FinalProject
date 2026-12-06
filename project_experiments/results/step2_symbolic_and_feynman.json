@@ -1,0 +1,125 @@
+{
+  "fig2_4": {
+    "sparse_rmse": 0.051249542752922414,
+    "sparse_params": {
+      "paper_spline_params": 120,
+      "active_trainable_params": 150,
+      "active_edges": 15,
+      "grid": 5,
+      "k": 3
+    },
+    "pruned_width": [
+      2,
+      1,
+      1
+    ],
+    "pruned_rmse": 0.004674938842016068,
+    "pruned_params": {
+      "paper_spline_params": 24,
+      "active_trainable_params": 30,
+      "active_edges": 3,
+      "grid": 5,
+      "k": 3
+    },
+    "symbolic_rmse": 5.441238148914504e-10,
+    "symbolic_formula": "0.999999999546042*exp(0.0100000000011317*(-9.99999999975637*x_2 - 3.50599062422015e-10)**2 + 1.00000000051669*sin(3.14159265422629*x_1 - 2.15652432588813e-10)) + 3.6399532984897e-10"
+  },
+  "feynman_table2": [
+    {
+      "equation": "I.6.20",
+      "n_var": 2,
+      "expr": "sqrt(2)*exp(-theta**2/(2*sigma**2))/(2*sqrt(pi)*sqrt(sigma**2))",
+      "pruned_shape": "[2, 1, 1, 1]",
+      "pruned_kan_rmse": 0.011069450128888516,
+      "pruned_kan_params": 52,
+      "unpruned_kan_rmse": 0.00019186350614529832,
+      "unpruned_kan_params": 345,
+      "mlp_best_arch": "[2, 20, 20, 1]",
+      "mlp_rmse": 0.00046347176332946796,
+      "mlp_params": 501,
+      "pruned_time_s": 28.5,
+      "unpruned_time_s": 19.83,
+      "mlp_time_s": 14.63
+    },
+    {
+      "equation": "I.12.11",
+      "n_var": 5,
+      "expr": "q*(B*v*sin(theta) + E_f)",
+      "pruned_shape": "[5, 5, 2, 1]",
+      "pruned_kan_rmse": 0.114960576874744,
+      "pruned_kan_params": 192,
+      "unpruned_kan_rmse": 0.07858956720540713,
+      "unpruned_kan_params": 180,
+      "mlp_best_arch": "[5, 20, 20, 1]",
+      "mlp_rmse": 0.011152235068338108,
+      "mlp_params": 561,
+      "pruned_time_s": 48.51,
+      "unpruned_time_s": 25.7,
+      "mlp_time_s": 12.42
+    },
+    {
+      "equation": "I.26.2",
+      "n_var": 2,
+      "expr": "asin(n*sin(theta2))",
+      "pruned_shape": "[2, 3, 2, 1]",
+      "pruned_kan_rmse": 0.002069578288628294,
+      "pruned_kan_params": 253,
+      "unpruned_kan_rmse": 0.00161876189090059,
+      "unpruned_kan_params": 345,
+      "mlp_best_arch": "[2, 20, 20, 1]",
+      "mlp_rmse": 0.004086065195419013,
+      "mlp_params": 501,
+      "pruned_time_s": 34.67,
+      "unpruned_time_s": 19.56,
+      "mlp_time_s": 12.45
+    },
+    {
+      "equation": "I.29.16",
+      "n_var": 4,
+      "expr": "sqrt(x1**2 - 2*x1*x2*cos(theta1 - theta2) + x2**2)",
+      "pruned_shape": "[4, 5, 3, 1]",
+      "pruned_kan_rmse": 0.07348003564501895,
+      "pruned_kan_params": 232,
+      "unpruned_kan_rmse": 0.14353310549909395,
+      "unpruned_kan_params": 325,
+      "mlp_best_arch": "[4, 20, 20, 1]",
+      "mlp_rmse": 0.03738217097863206,
+      "mlp_params": 541,
+      "pruned_time_s": 40.62,
+      "unpruned_time_s": 20.73,
+      "mlp_time_s": 12.35
+    },
+    {
+      "equation": "I.37.4",
+      "n_var": 3,
+      "expr": "I_1 + I_2 + 2*sqrt(I_1*I_2)*cos(delta)",
+      "pruned_shape": "[3, 3, 2, 1]",
+      "pruned_kan_rmse": 0.0467398921434705,
+      "pruned_kan_params": 64,
+      "unpruned_kan_rmse": 0.0007878763335663845,
+      "unpruned_kan_params": 260,
+      "mlp_best_arch": "[3, 20, 20, 1]",
+      "mlp_rmse": 0.003984477108549593,
+      "mlp_params": 521,
+      "pruned_time_s": 39.56,
+      "unpruned_time_s": 20.28,
+      "mlp_time_s": 14.21
+    },
+    {
+      "equation": "Eq.3.1 (I.16.6 dimless)",
+      "n_var": 2,
+      "expr": "(u + v)/(1 + u*v)",
+      "pruned_shape": "[2, 3, 1, 1]",
+      "pruned_kan_rmse": 0.0017228298850198436,
+      "pruned_kan_params": 161,
+      "unpruned_kan_rmse": 0.00035045355073175916,
+      "unpruned_kan_params": 195,
+      "mlp_best_arch": "[2, 20, 20, 1]",
+      "mlp_rmse": 0.0008669435214796248,
+      "mlp_params": 501,
+      "pruned_time_s": 31.83,
+      "unpruned_time_s": 23.4,
+      "mlp_time_s": 12.35
+    }
+  ]
+}

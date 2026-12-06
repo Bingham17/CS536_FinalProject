@@ -1,0 +1,128 @@
+{
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "device": "cpu",
+  "cuda_available": false,
+  "kan_module_path": "C:\\Users\\cebga\\OneDrive\\Desktop\\Binghamton\\CS536\\FinalProject\\pykan\\kan\\__init__.py",
+  "packages": {
+    "torch": "2.15.0",
+    "numpy": "2.5.4",
+    "sympy": "1.14.0",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.0",
+    "PyYAML": "6.0.3",
+    "tqdm": "4.70.1"
+  },
+  "datasets_verified": {
+    "toy_2d_train_shape": [
+      1000,
+      2
+    ],
+    "bessel_1d_train_shape": [
+      1000,
+      1
+    ],
+    "scipy_jv_2d_train_shape": [
+      500,
+      2
+    ],
+    "feynman_equations": {
+      "I.6.20": {
+        "n_var": 2,
+        "expr": "sqrt(2)*exp(-theta**2/(2*sigma**2))/(2*sqrt(pi)*sqrt(sigma**2))",
+        "ranges": "[[-1, 1], [0.5, 2]]",
+        "train_shape": [
+          1000,
+          2
+        ],
+        "test_shape": [
+          1000,
+          2
+        ]
+      },
+      "I.12.11": {
+        "n_var": 5,
+        "expr": "q*(B*v*sin(theta) + E_f)",
+        "ranges": "[[-1, 1], [-1, 1], [-1, 1], [-1, 1], [0, tensor(6.2832)]]",
+        "train_shape": [
+          1000,
+          5
+        ],
+        "test_shape": [
+          1000,
+          5
+        ]
+      },
+      "I.16.6": {
+        "n_var": 3,
+        "expr": "(u + v)/(1 + u*v/c**2)",
+        "ranges": "[[-0.8, 0.8], [-0.8, 0.8], [1, 2]]",
+        "train_shape": [
+          1000,
+          3
+        ],
+        "test_shape": [
+          1000,
+          3
+        ]
+      },
+      "I.26.2": {
+        "n_var": 2,
+        "expr": "asin(n*sin(theta2))",
+        "ranges": "[[0, 0.99], [0, tensor(6.2832)]]",
+        "train_shape": [
+          1000,
+          2
+        ],
+        "test_shape": [
+          1000,
+          2
+        ]
+      },
+      "I.29.16": {
+        "n_var": 4,
+        "expr": "sqrt(x1**2 - 2*x1*x2*cos(theta1 - theta2) + x2**2)",
+        "ranges": "[[-1, 1], [-1, 1], [0, tensor(6.2832)], [0, tensor(6.2832)]]",
+        "train_shape": [
+          1000,
+          4
+        ],
+        "test_shape": [
+          1000,
+          4
+        ]
+      },
+      "I.37.4": {
+        "n_var": 3,
+        "expr": "I_1 + I_2 + 2*sqrt(I_1*I_2)*cos(delta)",
+        "ranges": "[[0.1, 1], [0.1, 1], [0, tensor(6.2832)]]",
+        "train_shape": [
+          1000,
+          3
+        ],
+        "test_shape": [
+          1000,
+          3
+        ]
+      }
+    }
+  },
+  "smoke_test": {
+    "kan_2_5_1_g3": {
+      "paper_spline_params": 90,
+      "active_trainable_params": 120,
+      "active_edges": 15,
+      "grid": 3,
+      "k": 3,
+      "test_rmse_10_steps": 0.013374,
+      "elapsed_sec": 2.752
+    },
+    "mlp_2_10_10_1": {
+      "trainable_params": 151,
+      "test_rmse_10_steps": 0.054879,
+      "elapsed_sec": 0.232
+    }
+  }
+}

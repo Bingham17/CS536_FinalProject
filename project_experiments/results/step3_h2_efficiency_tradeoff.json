@@ -1,0 +1,135 @@
+{
+  "step_benchmark": [
+    {
+      "scale": "Small (~150 params)",
+      "kan_grid": 5,
+      "kan_params": 120,
+      "mlp_arch": "[2,10,10,1]",
+      "mlp_params": 151,
+      "kan_default_sec": 5.41357959999732,
+      "kan_speed_sec": 4.218024799993145,
+      "speedup_pct": 22.08436724574561,
+      "kan_speed_ms_per_step": 105.45061999982863,
+      "mlp_lbfgs_sec": 0.7823873000015737,
+      "mlp_lbfgs_ms_per_step": 19.559682500039344,
+      "kan_vs_mlp_step_slowdown": 5.391223502713631,
+      "mlp_adam_400_sec": 0.31361740000284044,
+      "kan_default_rmse": 0.0034907871926613456,
+      "kan_speed_rmse": 0.0034907871926640947,
+      "mlp_lbfgs_rmse": 0.01047862145023124,
+      "mlp_adam_rmse": 0.2583745452605567
+    },
+    {
+      "scale": "Medium (~400 params)",
+      "kan_grid": 20,
+      "kan_params": 345,
+      "mlp_arch": "[2,18,18,1]",
+      "mlp_params": 415,
+      "kan_default_sec": 4.418576399999438,
+      "kan_speed_sec": 4.466207999998005,
+      "speedup_pct": -1.0779852080541894,
+      "kan_speed_ms_per_step": 111.65519999995013,
+      "mlp_lbfgs_sec": 0.8796154999945429,
+      "mlp_lbfgs_ms_per_step": 21.990387499863573,
+      "kan_vs_mlp_step_slowdown": 5.077454865251593,
+      "mlp_adam_400_sec": 0.3549378000025172,
+      "kan_default_rmse": 0.037654104024125806,
+      "kan_speed_rmse": 0.03765410402411012,
+      "mlp_lbfgs_rmse": 0.012753651265047761,
+      "mlp_adam_rmse": 0.1128293781643814
+    },
+    {
+      "scale": "Large (~1550 params)",
+      "kan_grid": 100,
+      "kan_params": 1545,
+      "mlp_arch": "[2,38,38,1]",
+      "mlp_params": 1635,
+      "kan_default_sec": 6.407772699996713,
+      "kan_speed_sec": 6.336063200003991,
+      "speedup_pct": 1.1191018057297513,
+      "kan_speed_ms_per_step": 158.40158000009978,
+      "mlp_lbfgs_sec": 0.9129914000004646,
+      "mlp_lbfgs_ms_per_step": 22.824785000011616,
+      "kan_vs_mlp_step_slowdown": 6.939893628790772,
+      "mlp_adam_400_sec": 0.39498029999958817,
+      "kan_default_rmse": 0.17707129067710045,
+      "kan_speed_rmse": 0.17707129067710634,
+      "mlp_lbfgs_rmse": 0.01065869722774949,
+      "mlp_adam_rmse": 0.08557171126039702
+    }
+  ],
+  "time_budget": [
+    {
+      "task": "2D exp_sin",
+      "budget_sec": 1.0,
+      "kan_lbfgs_rmse": 0.013373689004349551,
+      "kan_adam_rmse": 0.06807053541676394,
+      "mlp_lbfgs_rmse": 0.017846976638587406,
+      "mlp_adam_rmse": 0.0578248261664162
+    },
+    {
+      "task": "2D exp_sin",
+      "budget_sec": 2.0,
+      "kan_lbfgs_rmse": 0.013373689004349551,
+      "kan_adam_rmse": 0.025241476707933308,
+      "mlp_lbfgs_rmse": 0.008320182364050414,
+      "mlp_adam_rmse": 0.03139899822457288
+    },
+    {
+      "task": "2D exp_sin",
+      "budget_sec": 4.0,
+      "kan_lbfgs_rmse": 0.007260697578103844,
+      "kan_adam_rmse": 0.01958793087964044,
+      "mlp_lbfgs_rmse": 0.004188600700962783,
+      "mlp_adam_rmse": 0.020211330066923223
+    },
+    {
+      "task": "2D exp_sin",
+      "budget_sec": 8.0,
+      "kan_lbfgs_rmse": 0.002762425418168987,
+      "kan_adam_rmse": 0.014199863637956344,
+      "mlp_lbfgs_rmse": 0.0028844169105864815,
+      "mlp_adam_rmse": 0.015481026552420358
+    },
+    {
+      "task": "2D exp_sin",
+      "budget_sec": 12.0,
+      "kan_lbfgs_rmse": 0.0008026287375522742,
+      "kan_adam_rmse": 0.011330556394406882,
+      "mlp_lbfgs_rmse": 0.002206906985034285,
+      "mlp_adam_rmse": 0.013010135038678218
+    },
+    {
+      "task": "4D comp",
+      "budget_sec": 2.0,
+      "kan_lbfgs_rmse": 0.3785452129444872,
+      "kan_adam_rmse": 0.40031226887441357,
+      "mlp_lbfgs_rmse": 0.02994275492068069,
+      "mlp_adam_rmse": 0.20074416129882583
+    },
+    {
+      "task": "4D comp",
+      "budget_sec": 4.0,
+      "kan_lbfgs_rmse": 0.3785452129444872,
+      "kan_adam_rmse": 0.40031226887441357,
+      "mlp_lbfgs_rmse": 0.013958062066828297,
+      "mlp_adam_rmse": 0.18331860707437803
+    },
+    {
+      "task": "4D comp",
+      "budget_sec": 8.0,
+      "kan_lbfgs_rmse": 0.3785452129444872,
+      "kan_adam_rmse": 0.04576294841035156,
+      "mlp_lbfgs_rmse": 0.013354172799178379,
+      "mlp_adam_rmse": 0.13837099913582146
+    },
+    {
+      "task": "4D comp",
+      "budget_sec": 12.0,
+      "kan_lbfgs_rmse": 0.3342400154531593,
+      "kan_adam_rmse": 0.019625372007574693,
+      "mlp_lbfgs_rmse": 0.013187140161054763,
+      "mlp_adam_rmse": 0.09678322299223924
+    }
+  ]
+}

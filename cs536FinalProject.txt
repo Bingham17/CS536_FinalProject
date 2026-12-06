@@ -1,0 +1,37 @@
+Step 1: Code and Data Acquisition
+Locate the official open-source code repository and public datasets associated with your chosen paper.
+
+Set up the virtual environment, install dependencies, download raw datasets, and verify that preprocessing pipelines function as expected.
+
+Step 2: Baseline Experimental Reproduction
+Execute the official training and evaluation scripts without altering the baseline architecture or hyperparameters.
+
+Reproduce a subset of the published results. This may include specific scalar metrics, a data table, or a target figure from the original paper.
+
+Note: You are not expected to rewrite the authors' codebase from scratch; your primary objective in this phase is model training and evaluation using their provided framework.
+
+Step 3: Hypothesis Formulation & Testing
+Develop 2–3 testable hypotheses based on the paper's claims, limitations, or architecture.
+
+Example Hypotheses:
+
+Sensitivity: "Reducing the training data by 30% degrades model accuracy by no more than 5% due to data augmentation."
+
+Generalization: "The proposed architecture fails to maintain performance when evaluated on out-of-distribution noise." You may test a different architecture as a hypothesis.
+
+Efficiency: "Quantizing weights from FP32 to INT8 reduces inference latency by 40% with under 1% loss in accuracy."
+
+Design and execute new experiments to empirically prove or disprove each hypothesis. Collect quantitative data to substantiate your findings.
+
+3. Final Presentation Requirements
+You are required to record a 10-minute video presentation (recorded via Zoom, PowerPoint, or equivalent screen-recording software). Your presentation must clearly walk through your entire workflow, from literature review to empirical validation.
+
+Slide  Content	Required Content & Focus
+1. Problem Statement	Define the core scientific or computational challenge addressed by the paper. Why is this problem important?
+2. Gap in the Literature	Explain what prior methods lacked or failed to solve, establishing why the paper's research was necessary.
+3. Proposed Solution	Detail the authors' key algorithmic, architectural, or theoretical contributions.
+4. Paper Details & Results	Summarize the experimental setup, hardware, datasets, and primary findings reported in the original paper.
+5. Your Experiments & Hypotheses	State your specific hypotheses clearly. Outline the methodology, parameters, and design of the additional experiments you ran.
+6. Code Demo	Show a brief live or pre-recorded code demo illustrating script execution, data loading, training pipelines, and evaluation logs.
+7. Reproduction & Extended Results	Present a direct side-by-side comparison of the paper’s reported results vs. your reproduced results, followed by the empirical findings of your hypothesis tests.
+8. Conclusion	Summarize whether the paper's claims held up, whether your hypotheses were proven or disproven, and key lessons learned.

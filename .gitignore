@@ -10,6 +10,11 @@ hidden
 molecule
 expressiveness
 figures
+!project_experiments/figures/
 molecule
 applications
 experiments
+desktop.ini
+model/0.*
+docs/API_demo/model/
+project_experiments/__pycache__/
